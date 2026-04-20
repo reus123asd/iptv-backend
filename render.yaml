@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: iptv-backend
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: M3U_URL
+        sync: false
+      - key: DATA_DIR
+        value: /data
+      - key: CACHE_TTL_HOURS
+        value: "6"
+    disk:
+      name: iptv-data
+      mountPath: /data
+      sizeGB: 1
